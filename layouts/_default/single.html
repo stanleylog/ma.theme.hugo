@@ -100,13 +100,15 @@
         <a href="{{.NextInSection.Permalink}}" class="next" rel="next" title="{{.NextInSection.Title}}">{{.NextInSection.Title}}&nbsp;<i class="iconfont icon-right"></i></a>
         {{ end }}
     </div>
-
-    <div class="post-comment">
-          {{ if ( .Params.showComments | default true ) }}
-                 {{ if ne .Site.DisqusShortname "" }}
-                     {{ template "_internal/disqus.html" . }}
-                 {{ end }}
-          {{ end }}
+   <div style="margin-top: 3rem;">
+       <div class="post-comment">
+            {{ if and .IsPage (ne .Params.comments false) }}
+              <div class="article-comments">
+                {{ partial "comments.html" . }}
+              </div>
+            {{ end }}
+                
+        </div>
     </div>
 </article>
 {{- end }}
