@@ -156,3 +156,60 @@
 @media only screen and (min-width: 1824px) {
     /* Styles */
 }
+
+/* 移动端文章落款：隐藏二维码，简介占满剩余宽度 ----------- */
+
+@media only screen and (max-width: 767px) {
+    .post-author {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-start;
+        padding: 3em 1em 1em;
+    }
+
+    .post-author-title {
+        top: 0;
+        right: 0;
+    }
+
+    .post-author-avatar {
+        float: none;
+        flex: 0 0 auto;
+        width: 4.5em;
+        height: 4.5em;
+        margin: 0 1em 0 0;
+    }
+
+    .post-author-bio {
+        flex: 1 1 calc(100% - 5.5em);
+        width: auto;
+        min-width: 0;
+        padding-left: 0;
+    }
+
+    .post-author-name {
+        margin-top: 0;
+    }
+
+    .post-social {
+        display: flex;
+        flex-wrap: wrap;
+        column-gap: 1em;
+        row-gap: 0.25em;
+    }
+
+    .post-social .ic-link,
+    .post-social .ic-weibo,
+    .post-social .ic-twitter,
+    .post-social .ic-github {
+        margin-right: 0;
+    }
+
+    .clear {
+        display: none;
+    }
+
+    .post-author-qr {
+        display: none;
+    }
+}
